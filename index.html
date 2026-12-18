@@ -1,30 +1,301 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AlpGungorSoftware</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agsoftware Games | Mobil oyunlar / Mobile games</title>
+<meta name="description" content="Agsoftware mobil oyun stüdyosu: Gift Tower, Martıyı Doyur, Balon Patlat ve Minik Zihinler. Yakında Google Play'de. / Mobile games, coming soon to Google Play.">
+<meta name="theme-color" content="#14234a">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agsoftware Games">
+<meta property="og:description" content="Gift Tower, Martıyı Doyur, Balon Patlat, Minik Zihinler. Yakında Google Play'de.">
+<meta property="og:image" content="https://alpgungorsoftware.github.io/img/og.jpg">
+<meta property="og:url" content="https://alpgungorsoftware.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/lilita-one.ttf" as="font" type="font/ttf" crossorigin>
+<script>
+(function(){try{var s=localStorage.getItem("lang");var l=s||((navigator.language||"tr").toLowerCase().indexOf("tr")===0?"tr":"en");document.documentElement.setAttribute("data-lang",l);document.documentElement.lang=l;}catch(e){}})();
+</script>
 <style>
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:0 auto;padding:48px 20px;color:#1f2937;line-height:1.6}
-h1{margin:0 0 4px;font-size:28px}
-p.sub{margin:0 0 32px;color:#6b7280}
-ul{list-style:none;padding:0}
-li{padding:14px 16px;border:1px solid #e5e7eb;border-radius:12px;margin-bottom:10px}
-li b{display:block}
-li span{color:#6b7280;font-size:14px}
-a{color:#2563eb}
-footer{margin-top:40px;font-size:14px;color:#6b7280}
+@font-face{font-family:"Lilita One";src:url(fonts/lilita-one.ttf) format("truetype");font-display:swap}
+:root{--ink:#14234a;--ink2:#1d3170;--gold:#ffc93c;--cream:#fff6dc;--red:#e63946;--blue:#3a7bf2;--green:#2bb673;--pink:#ff7ab6;--orange:#ff8a3d;--text:#1c2340;--muted:#5d6584;--card:#fff;--bg:#f4f1ea}
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.55}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.brand{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;letter-spacing:.01em}
+:root[data-lang="tr"] [lang="en"],:root[data-lang="en"] [lang="tr"]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* header */
+header.top{position:sticky;top:0;padding-top:env(safe-area-inset-top);z-index:10;background:rgba(20,35,74,.88);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:22px}
+.brand b{color:var(--gold);font-weight:400}
+.brand img{width:34px;height:34px;border-radius:50%}
+.lang{display:flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}
+.lang button{all:unset;cursor:pointer;color:#cfd6ee;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+:root[data-lang="tr"] .lang [data-set="tr"],:root[data-lang="en"] .lang [data-set="en"]{background:var(--gold);color:var(--ink)}
+.lang button:focus-visible{outline:2px solid #fff}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1200px 600px at 75% 20%,#2a4596 0%,transparent 60%),linear-gradient(180deg,var(--ink) 0%,#0f1b3c 100%);padding:56px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 22%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 30% 70%,#fff6 50%,transparent 51%),radial-gradient(2px 2px at 55% 15%,#fff7 50%,transparent 51%),radial-gradient(1.5px 1.5px at 85% 60%,#fff6 50%,transparent 51%),radial-gradient(2px 2px at 70% 85%,#fff5 50%,transparent 51%),radial-gradient(1.5px 1.5px at 8% 88%,#fff6 50%,transparent 51%),radial-gradient(2px 2px at 92% 12%,#fff7 50%,transparent 51%)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,201,60,.14);color:var(--gold);border:1px solid rgba(255,201,60,.35);padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(43,182,115,.25)}
+.hero h1{font-size:clamp(40px,7vw,72px);line-height:1.02;margin:18px 0 14px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.lead{font-size:clamp(17px,2.2vw,20px);color:#d6ddf5;max-width:34ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:16px;padding:14px 22px;border-radius:16px;transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--ink);box-shadow:0 6px 0 #c9951a}
+.btn-gold:active{transform:translateY(3px);box-shadow:0 3px 0 #c9951a}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.25)}
+.btn svg{width:20px;height:20px}
+.mark{width:min(380px,80vw);margin:0 auto;aspect-ratio:1}
+.mark .orbit{transform-origin:200px 200px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;height:48px;color:var(--bg)}
+
+/* games */
+section{padding:64px 0}
+.sec-head{text-align:center;margin-bottom:36px}
+.sec-head h2{font-size:clamp(32px,5vw,46px);margin:0 0 8px;color:var(--ink)}
+.sec-head p{margin:0 auto;color:var(--muted);max-width:52ch;font-size:17px}
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.game{background:var(--card);border-radius:28px;overflow:hidden;box-shadow:0 1px 0 rgba(20,35,74,.06),0 18px 40px -22px rgba(20,35,74,.35);display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease}
+.game:hover{transform:translateY(-4px);box-shadow:0 1px 0 rgba(20,35,74,.06),0 28px 50px -24px rgba(20,35,74,.45)}
+.art{position:relative;aspect-ratio:4/3;overflow:hidden}
+.art img,.art svg{width:100%;height:100%;object-fit:cover}
+.badge-new{position:absolute;top:16px;left:16px;background:var(--red);color:#fff;font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.title-row{display:flex;align-items:center;gap:14px}
+.title-row .ic{width:56px;height:56px;border-radius:14px;flex:none;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.game h3{font-size:28px;margin:0;line-height:1.1;color:var(--ink)}
+.game h3 small{display:block;font-family:system-ui,sans-serif;font-size:14px;color:var(--muted);font-weight:600;letter-spacing:0}
+.game p{margin:0;color:#3a4262}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.tag{font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;background:#eef1fa;color:var(--ink2)}
+.soon{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff}
+.soon svg{width:14px;height:14px}
+
+/* follow */
+.follow{background:linear-gradient(135deg,#ff8a3d 0%,#e63946 55%,#c0307a 100%);color:#fff;border-radius:32px;padding:44px 28px;text-align:center;position:relative;overflow:hidden}
+.follow h2{font-size:clamp(30px,5vw,44px);margin:0 0 10px}
+.follow p{margin:0 auto 26px;max-width:46ch;font-size:17px;color:#ffe9e2}
+.follow .cta{justify-content:center}
+.btn-white{background:#fff;color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.handle{margin-top:18px;font-weight:800;opacity:.9}
+
+/* footer */
+footer{background:var(--ink);color:#c9d1ec;padding:40px 0 calc(40px + env(safe-area-inset-bottom))}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
+footer a{color:#fff;text-decoration:none;font-weight:700}
+footer a:hover{text-decoration:underline}
+footer nav{display:flex;flex-wrap:wrap;gap:18px}
+footer small{display:block;color:#8e99c2;margin-top:4px}
+
+@media (max-width:820px){
+ .hero{padding:32px 0 80px}
+ .hero .wrap{grid-template-columns:1fr;text-align:center}
+ .hero p.lead{margin-left:auto;margin-right:auto}
+ .cta{justify-content:center}
+ .mark{width:min(260px,70vw);order:-1}
+ .games{grid-template-columns:1fr}
+ section{padding:48px 0}
+}
+@media (prefers-reduced-motion:reduce){.mark .orbit{animation:none}.btn,.game{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<h1>AlpGungorSoftware</h1>
-<p class="sub">Mobil oyun ve uygulamalar / Mobile games and apps</p>
-<ul>
-<li><b>Martıyı Doyur (Feed the Seagull)</b><span>İstanbul sahilinde geçen hızlı bir dokunma oyunu</span></li>
-<li><b>Minik Zihinler</b><span>Çocuklar için eğitici uygulama</span></li>
-<li><b>Matematik Balon Patlatma</b><span>Eğlenceli matematik oyunu</span></li>
-</ul>
-<p><a href="/privacy-policy/">Gizlilik Politikası / Privacy Policy</a></p>
-<footer>İletişim / Contact: <a href="mailto:alpgungorsoftware@gmail.com">alpgungorsoftware@gmail.com</a></footer>
+
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="Agsoftware"><img src="favicon.png" width="34" height="34" alt=""><span>ag<b>software</b></span></a>
+  <div class="lang" role="group" aria-label="Dil / Language">
+   <button type="button" data-set="tr" aria-label="Türkçe">TR</button>
+   <button type="button" data-set="en" aria-label="English">EN</button>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+ <section class="hero" aria-labelledby="hero-title">
+  <div class="stars"></div>
+  <div class="wrap">
+   <div>
+    <span class="eyebrow"><i></i><span lang="tr">Yakında Google Play'de</span><span lang="en">Coming soon to Google Play</span></span>
+    <h1 id="hero-title"><span lang="tr">Kısa molalar için <em>büyük eğlence</em></span><span lang="en">Big fun for <em>short breaks</em></span></h1>
+    <p class="lead"><span lang="tr">Agsoftware bir mobil oyun stüdyosu. Dört yeni oyunumuz çok yakında telefonunda.</span><span lang="en">Agsoftware is a mobile game studio. Our four new games are coming to your phone very soon.</span></p>
+    <div class="cta">
+     <a class="btn btn-gold" href="#oyunlar"><span lang="tr">Oyunları keşfet</span><span lang="en">Explore the games</span></a>
+     <a class="btn btn-ghost" href="https://www.instagram.com/agsoftwareoffical/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      <span lang="tr">Takip et</span><span lang="en">Follow us</span></a>
+    </div>
+   </div>
+   <svg class="mark" viewBox="0 0 400 400" role="img" aria-label="Agsoftware Games">
+    <defs><radialGradient id="glow" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#2a4596"/><stop offset="1" stop-color="#14234a" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="200" cy="200" r="182" fill="#14234a"/>
+    <circle cx="200" cy="200" r="182" fill="url(#glow)"/>
+    <g class="orbit">
+     <circle cx="200" cy="200" r="140" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-dasharray="10 10"/>
+     <circle cx="101" cy="101" r="17" fill="#3ec5f3" stroke="#14234a" stroke-width="4"/>
+     <circle cx="299" cy="101" r="17" fill="#e63946" stroke="#14234a" stroke-width="4"/>
+     <circle cx="101" cy="299" r="17" fill="#ff7ab6" stroke="#14234a" stroke-width="4"/>
+     <circle cx="299" cy="299" r="17" fill="#2bb673" stroke="#14234a" stroke-width="4"/>
+    </g>
+    <text x="200" y="215" text-anchor="middle" font-family="Lilita One, system-ui, sans-serif" font-size="128" fill="#ffc93c" stroke="#0b1530" stroke-width="6" paint-order="stroke">ag</text>
+    <text x="200" y="272" text-anchor="middle" font-family="Lilita One, system-ui, sans-serif" font-size="34" letter-spacing="7" fill="#fff">GAMES</text>
+   </svg>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 48h1440V20c-180 22-360 28-540 14S540 2 360 6 120 34 0 26z"/></svg>
+ </section>
+
+ <section id="oyunlar" aria-labelledby="games-title">
+  <div class="wrap">
+   <div class="sec-head">
+    <h2 id="games-title"><span lang="tr">Oyunlarımız</span><span lang="en">Our games</span></h2>
+    <p><span lang="tr">Hepsi Google Play'de kapalı testte. Yayına çıktıkları gün burada ve Instagram'da duyuracağız.</span><span lang="en">All four are in closed testing on Google Play. We'll announce each launch here and on Instagram.</span></p>
+   </div>
+
+   <div class="games">
+    <!-- Gift Tower -->
+    <article class="game">
+     <div class="art">
+      <img src="img/gift-tower.webp" width="960" height="720" alt="Gift Tower: karlı gecede hediyelerle süslü yılbaşı ağacı" fetchpriority="high">
+      <span class="badge-new"><span lang="tr">Yılbaşı oyunu</span><span lang="en">Holiday game</span></span>
+     </div>
+     <div class="body">
+      <div class="title-row"><img class="ic" src="img/icon-gift-tower.webp" width="56" height="56" alt=""><h3>Gift Tower<small><span lang="tr">Yılbaşı kulesi</span><span lang="en">Holiday stacking</span></small></h3></div>
+      <p lang="tr">Hediyeleri üst üste bırak, yılbaşı kulesini olabildiğince yükselt. Tam ortaya bırakırsan MÜKEMMEL kombo kazanırsın, ıskalarsan taşan parça kesilir.</p>
+      <p lang="en">Drop the gifts one on top of another and build the tallest holiday tower you can. Land them dead center for PERFECT combos, miss and the overhang gets sliced off.</p>
+      <div class="tags">
+       <span class="tag soon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19l10.5-9.5zM15.6 13.2 18.4 16l3-1.7c.8-.5.8-1.6 0-2.1l-3-1.7-2.8 2.8zM5.3 22.3l11.3-6.5-2.3-2.3zM5.3 1.7l9 8.8 2.3-2.3z"/></svg><span lang="tr">Yakında Google Play'de</span><span lang="en">Coming soon to Google Play</span></span>
+       <span class="tag"><span lang="tr">Tek dokunuş</span><span lang="en">One-tap</span></span>
+      </div>
+     </div>
+    </article>
+
+    <!-- Martıyı Doyur -->
+    <article class="game">
+     <div class="art"><img src="img/martiyi-doyur.webp" width="960" height="720" alt="Martıyı Doyur: İstanbul manzarası önünde simit tutan martı" loading="lazy"></div>
+     <div class="body">
+      <div class="title-row"><img class="ic" src="img/icon-martiyi-doyur.webp" width="56" height="56" alt=""><h3><span lang="tr">Martıyı Doyur</span><span lang="en">Feed the Seagull</span><small><span lang="tr">İstanbul'da refleks oyunu</span><span lang="en">An Istanbul tapping game</span></small></h3></div>
+      <p lang="tr">Boğaz'da vapur geçiyor, elinde sıcak bir simit var ama martıların da gözü simitte! Uçan martılara dokun, simit at, karınlarını doyur ve rekor kır.</p>
+      <p lang="en">A ferry crosses the Bosphorus and you have a warm simit, but the seagulls want it too! Tap the hungry gulls, toss them a simit and beat your high score.</p>
+      <div class="tags">
+       <span class="tag soon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19l10.5-9.5zM15.6 13.2 18.4 16l3-1.7c.8-.5.8-1.6 0-2.1l-3-1.7-2.8 2.8zM5.3 22.3l11.3-6.5-2.3-2.3zM5.3 1.7l9 8.8 2.3-2.3z"/></svg><span lang="tr">Yakında Google Play'de</span><span lang="en">Coming soon to Google Play</span></span>
+       <span class="tag"><span lang="tr">Türkçe ve İngilizce</span><span lang="en">English and Turkish</span></span>
+      </div>
+     </div>
+    </article>
+
+    <!-- Balon Patlat -->
+    <article class="game">
+     <div class="art">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Balon Patlat: sayılı renkli balonlar ve bir toplama işlemi" preserveAspectRatio="xMidYMid slice">
+       <defs><linearGradient id="bpsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ba3b8"/><stop offset="1" stop-color="#1f8698"/></linearGradient></defs>
+       <rect width="400" height="300" fill="url(#bpsky)"/>
+       <ellipse cx="60" cy="300" rx="160" ry="56" fill="#5ec4c0"/><ellipse cx="320" cy="310" rx="190" ry="64" fill="#38a390"/><ellipse cx="190" cy="318" rx="140" ry="42" fill="#74c25c"/>
+       <g fill="#fff" opacity=".9"><ellipse cx="62" cy="54" rx="26" ry="12"/><ellipse cx="82" cy="46" rx="18" ry="12"/><ellipse cx="340" cy="250" rx="22" ry="9"/></g>
+       <rect x="128" y="22" width="144" height="46" rx="14" fill="#fff4e0" stroke="#2b2230" stroke-width="3"/>
+       <text x="200" y="55" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="27" fill="#2b2230">7 + 5 = ?</text>
+       <g font-family="system-ui,sans-serif" font-weight="900" font-size="22" text-anchor="middle">
+        <g transform="translate(70 150)"><path d="M0 40 L0 70" stroke="#a8784a" stroke-width="2"/><rect x="-9" y="68" width="18" height="12" rx="3" fill="#c27a44"/><ellipse rx="34" ry="40" fill="#ff6b57"/><ellipse cx="-12" cy="-16" rx="8" ry="12" fill="#ff8a78"/><text y="8" fill="#fff8ec">10</text></g>
+        <g transform="translate(160 132)"><path d="M0 40 L0 70" stroke="#a8784a" stroke-width="2"/><rect x="-9" y="68" width="18" height="12" rx="3" fill="#c27a44"/><ellipse rx="34" ry="40" fill="#ffc93c"/><ellipse cx="-12" cy="-16" rx="8" ry="12" fill="#ffd966"/><text y="8" fill="#5a3a1e">12</text></g>
+        <g transform="translate(250 160)"><path d="M0 40 L0 70" stroke="#a8784a" stroke-width="2"/><rect x="-9" y="68" width="18" height="12" rx="3" fill="#c27a44"/><ellipse rx="34" ry="40" fill="#4cc9a0"/><ellipse cx="-12" cy="-16" rx="8" ry="12" fill="#72dab8"/><text y="8" fill="#fff8ec">14</text></g>
+        <g transform="translate(336 136)"><path d="M0 40 L0 70" stroke="#a8784a" stroke-width="2"/><rect x="-9" y="68" width="18" height="12" rx="3" fill="#c27a44"/><ellipse rx="34" ry="40" fill="#8e6be8"/><ellipse cx="-12" cy="-16" rx="8" ry="12" fill="#a68af0"/><text y="8" fill="#fff8ec">11</text></g>
+       </g>
+      </svg>
+     </div>
+     <div class="body">
+      <div class="title-row"><img class="ic" src="img/icon-balon-patlat.webp" width="56" height="56" alt=""><h3>Balon Patlat<small><span lang="tr">Matematik oyunu</span><span lang="en">Math game</span></small></h3></div>
+      <p lang="tr">Üstteki işlemin doğru cevabını taşıyan balonu bul ve patlat. Dört işlemle oynanır, her doğru cevapta balonlar biraz daha hızlanır.</p>
+      <p lang="en">Find the balloon carrying the right answer and pop it. Play with all four operations, and the balloons speed up with every correct answer.</p>
+      <div class="tags">
+       <span class="tag soon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19l10.5-9.5zM15.6 13.2 18.4 16l3-1.7c.8-.5.8-1.6 0-2.1l-3-1.7-2.8 2.8zM5.3 22.3l11.3-6.5-2.3-2.3zM5.3 1.7l9 8.8 2.3-2.3z"/></svg><span lang="tr">Yakında Google Play'de</span><span lang="en">Coming soon to Google Play</span></span>
+       <span class="tag"><span lang="tr">Reklamsız</span><span lang="en">No ads</span></span>
+       <span class="tag"><span lang="tr">İnternetsiz oynanır</span><span lang="en">Plays offline</span></span>
+      </div>
+     </div>
+    </article>
+
+    <!-- Minik Zihinler -->
+    <article class="game">
+     <div class="art">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Minik Zihinler: şekil örüntüsü ve sayı blokları" preserveAspectRatio="xMidYMid slice">
+       <defs><linearGradient id="mzbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b7bf0"/><stop offset="1" stop-color="#5b3fc4"/></linearGradient></defs>
+       <rect width="400" height="300" fill="url(#mzbg)"/>
+       <g fill="#fff" opacity=".12"><circle cx="40" cy="40" r="30"/><circle cx="370" cy="260" r="46"/><rect x="320" y="20" width="44" height="44" rx="10" transform="rotate(14 342 42)"/></g>
+       <rect x="40" y="58" width="320" height="86" rx="22" fill="#fff6dc"/>
+       <circle cx="88" cy="101" r="24" fill="#ff8a3d"/>
+       <path d="M146 123 170 79 194 123z" fill="#3a7bf2"/>
+       <circle cx="238" cy="101" r="24" fill="#ff8a3d"/>
+       <rect x="276" y="77" width="48" height="48" rx="12" fill="none" stroke="#5b3fc4" stroke-width="4" stroke-dasharray="7 6"/>
+       <text x="300" y="113" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="32" fill="#5b3fc4">?</text>
+       <g font-family="system-ui,sans-serif" font-weight="900" font-size="34" text-anchor="middle" fill="#fff">
+        <g transform="translate(110 222) rotate(-6)"><rect x="-34" y="-34" width="68" height="68" rx="14" fill="#2bb673"/><text y="12">1</text></g>
+        <g transform="translate(200 214)"><rect x="-34" y="-34" width="68" height="68" rx="14" fill="#e63946"/><text y="12">2</text></g>
+        <g transform="translate(290 222) rotate(6)"><rect x="-34" y="-34" width="68" height="68" rx="14" fill="#ffc93c"/><text y="12" fill="#5a3a1e">3</text></g>
+       </g>
+      </svg>
+     </div>
+     <div class="body">
+      <div class="title-row"><span class="ic" style="display:grid;place-items:center;background:linear-gradient(135deg,#9b7bf0,#5b3fc4);color:#fff;font-family:'Lilita One',sans-serif;font-size:26px" aria-hidden="true">mz</span><h3>Minik Zihinler<small><span lang="tr">Çocuklar için</span><span lang="en">For kids</span></small></h3></div>
+      <p lang="tr">Minikler için sayılar ve örüntülerle eğitici oyunlar. Sakin, renkli ve öğretici, tam ailelere göre.</p>
+      <p lang="en">Learning games for little ones, built around numbers and patterns. Calm, colorful and made with families in mind.</p>
+      <div class="tags">
+       <span class="tag soon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19l10.5-9.5zM15.6 13.2 18.4 16l3-1.7c.8-.5.8-1.6 0-2.1l-3-1.7-2.8 2.8zM5.3 22.3l11.3-6.5-2.3-2.3zM5.3 1.7l9 8.8 2.3-2.3z"/></svg><span lang="tr">Yakında Google Play'de</span><span lang="en">Coming soon to Google Play</span></span>
+       <span class="tag"><span lang="tr">Reklamsız</span><span lang="en">No ads</span></span>
+       <span class="tag"><span lang="tr">İnternetsiz oynanır</span><span lang="en">Plays offline</span></span>
+      </div>
+     </div>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section aria-labelledby="follow-title" style="padding-top:8px">
+  <div class="wrap">
+   <div class="follow">
+    <h2 id="follow-title"><span lang="tr">Yayın gününü kaçırma</span><span lang="en">Don't miss launch day</span></h2>
+    <p><span lang="tr">Oyunlar Google Play'e çıktığında ilk biz haber vereceğiz. Kısa oyun videoları da cabası.</span><span lang="en">We'll tell you first when the games land on Google Play, along with short gameplay videos.</span></p>
+    <div class="cta">
+     <a class="btn btn-white" href="https://www.instagram.com/agsoftwareoffical/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+     <a class="btn btn-white" href="https://www.youtube.com/@agsoftwareoffical" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e63946"/><path d="M10 9v6l5-3z" fill="#fff"/></svg>YouTube</a>
+    </div>
+    <div class="handle">@agsoftwareoffical</div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div>
+   <span class="brand" style="font-size:20px">ag<b>software</b></span>
+   <small>© 2026 AlpGungorSoftware</small>
+  </div>
+  <nav aria-label="Alt bağlantılar">
+   <a href="mailto:alpgungorsoftware@gmail.com"><span lang="tr">İletişim</span><span lang="en">Contact</span></a>
+   <a href="https://alpgungorsoftware.github.io/privacy-policy/"><span lang="tr">Gizlilik Politikası</span><span lang="en">Privacy Policy</span></a>
+   <a href="https://www.instagram.com/agsoftwareoffical/" target="_blank" rel="noopener">Instagram</a>
+   <a href="https://www.youtube.com/@agsoftwareoffical" target="_blank" rel="noopener">YouTube</a>
+  </nav>
+ </div>
+</footer>
+
+<script>
+document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){var l=b.getAttribute("data-set");document.documentElement.setAttribute("data-lang",l);document.documentElement.lang=l;try{localStorage.setItem("lang",l)}catch(e){}})});
+</script>
 </body>
 </html>
